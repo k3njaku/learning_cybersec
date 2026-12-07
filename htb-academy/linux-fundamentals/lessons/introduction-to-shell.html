@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Introduction to Shell · Little Labs</title>
+<style>
+:root{font:100%/1.55 system-ui,sans-serif;color:#292438;background:#faf9f5}*{box-sizing:border-box}body{margin:0}header,main,footer{max-width:48rem;margin:auto;padding:1rem clamp(1rem,4vw,2rem)}header{display:flex;justify-content:space-between;gap:1rem;align-items:center;border-bottom:1px solid #cfcbd1}a{color:#513a79}header strong{letter-spacing:-.04em}h1,h2{line-height:1.12;letter-spacing:-.045em}h1{font-size:clamp(2.4rem,7vw,4.2rem);margin:.5rem 0}h2{font-size:1.65rem;margin:.5rem 0}main{padding-top:2rem}section{background:white;border:2px solid #292438;border-radius:1rem;padding:clamp(1rem,4vw,1.6rem);margin:1.4rem 0;box-shadow:3px 3px #292438}.tag{font:700 .86rem/1.5 monospace;color:#52446b}p{margin:.7rem 0}.buttons{display:flex;flex-wrap:wrap;gap:.5rem;margin:.9rem 0}button,input{font:inherit}button{padding:.6rem .85rem;border:1px solid #696074;border-radius:.55rem;cursor:pointer;background:#efe8fa;color:#292438}button[aria-pressed=true]{background:#352c45;color:white}button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #8052b5;outline-offset:2px}.term{background:#272335;color:#f4f0ff;border-radius:.7rem;padding:1rem}.term pre{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.55;min-height:3.2rem;margin:.3rem 0}.term label{display:block;font-weight:700}.row{display:flex;gap:.45rem}.row input{min-width:0;flex:1;width:8rem;padding:.55rem;border-radius:.45rem}.row button{font-weight:700}.feedback{background:#e1f0e7;padding:.7rem 1rem;border-radius:.5rem;min-height:2.9rem}.feedback:empty{display:none}code{font-size:1em}.panes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr));gap:.6rem}.panes pre{margin:.3rem 0;white-space:pre-wrap;overflow-wrap:anywhere}.pane{padding:.8rem;border:1px solid #a49aa9;border-radius:.55rem}.pane.active{border:2px solid #563d78;background:#f0e9fa}footer{padding-bottom:3rem}details{margin-top:1rem}summary{cursor:pointer;font-weight:650}
+</style></head><body><header><strong>›_ Little Labs</strong><a href="../index.html">All Linux lessons</a></header><main>
+<span class="tag">Linux Fundamentals · Section 3</span><h1>Introduction to Shell</h1>
+<p>Open a terminal, type <code>pwd</code>, and a folder name appears. What happened between pressing Enter and seeing the answer?</p>
+<section><h2>Follow one command</h2><p>Tap each part to trace <code>pwd</code> from your keyboard to the screen.</p>
+<div class="buttons" id="trace"><button data-stage="0" aria-pressed="true">Terminal</button><button data-stage="1" aria-pressed="false">Shell</button><button data-stage="2" aria-pressed="false">Output</button></div>
+<p class="feedback" id="explain" aria-live="polite">The terminal emulator is the window where you type. It passes your input to the shell and displays the text that comes back.</p>
+<details><summary>Where does the kernel fit?</summary><p>The kernel manages files, memory and processes. Bash interprets your command, runs a built-in or starts a program, and uses operating-system services as needed. Bash, Zsh and Fish are examples of shells. A text console can also give you a shell without opening a graphical window.</p></details></section>
+<section><h2>Try a tiny shell</h2><p>Find your current directory with <code>pwd</code>. Then try <code>echo hello</code> and change the last word. Type a command or tap a shortcut in this simulation.</p>
+<div class="buttons" id="shortcuts"><button>pwd</button><button>echo hello</button><button>whoami</button></div>
+<div class="term"><form id="command-form"><label for="command">Practice command</label><div class="row"><input id="command" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="pwd"><button>Run</button></div></form><pre id="result" role="status">Ready for input.</pre></div>
+<details><summary>Why use a shell for repeated work?</summary><p>Put commands in a script and run the same sequence again. For example, a Bash script with <code>pwd</code> on one line and <code>whoami</code> on the next reports the current directory and account each time it runs.</p></details></section>
+<section><h2>One window, two shells</h2><p>A terminal multiplexer such as <strong>tmux</strong> can split a window into panes. Each pane here has its own shell. Switch panes and run <code>pwd</code> in both. Predict the second answer before you tap.</p>
+<div class="buttons" id="select-pane"><button aria-pressed="true" data-pane="0">Select pane A</button><button aria-pressed="false" data-pane="1">Select pane B</button></div>
+<div class="panes"><div class="pane active"><b>Pane A · Home</b><pre id="pane0">$</pre></div><div class="pane"><b>Pane B · Notes</b><pre id="pane1">$</pre></div></div>
+<div class="buttons"><button id="pane-run">Run pwd in pane A</button></div><p id="pane-status" role="status"></p></section>
+<section><h2>Check your recall</h2><p>You keep the same terminal window and switch from Bash to Fish. Which part changed?</p><div class="buttons" id="quiz"><button data-answer="window">Terminal emulator</button><button data-answer="shell">Command interpreter</button><button data-answer="kernel">Kernel</button></div><p class="feedback" role="status" id="answer"></p></section>
+</main><footer><a href="https://academy.hackthebox.com/app/module/18/section/65" target="_blank" rel="noopener">Read section 65 on HTB Academy</a></footer>
+<script>
+const byId = id => document.getElementById(id);
+const explanations = [byId('explain').textContent, 'Bash reads pwd as a command. Its built-in pwd reports the working directory of this shell.', 'The shell writes the path as output. The terminal displays it and then shows the next prompt.'];
+function selectButton(group, selected) {
+  for (const button of group.querySelectorAll('button')) button.setAttribute('aria-pressed', String(button === selected));
+}
+byId('trace').onclick = event => {
+  const button = event.target.closest('button');
+  if (!button) return;
+  selectButton(byId('trace'), button);
+  byId('explain').textContent = explanations[Number(button.dataset.stage)];
+};
+function runCommand(raw) {
+  const command = raw.trim();
+  let output;
+  if (command === 'pwd') output = '/home/learner';
+  else if (command === 'whoami') output = 'learner';
+  else if (/^echo(?:\s|$)/.test(command)) output = command.slice(4).trim();
+  else output = 'Try pwd, whoami or echo followed by a few plain words.';
+  byId('result').textContent = '$ ' + command + '\n' + output;
+}
+byId('command-form').onsubmit = event => {event.preventDefault(); runCommand(byId('command').value);};
+byId('shortcuts').onclick = event => {
+  const button = event.target.closest('button');
+  if (!button) return;
+  byId('command').value = button.textContent;
+  runCommand(button.textContent);
+};
+let selectedPane = 0;
+const paths = ['/home/learner','/home/learner/notes'];
+const tried = new Set();
+byId('select-pane').onclick = event => {
+  const button = event.target.closest('button');
+  if (!button) return;
+  selectedPane = Number(button.dataset.pane);
+  selectButton(byId('select-pane'), button);
+  document.querySelectorAll('.pane').forEach((pane, i) => pane.classList.toggle('active', i === selectedPane));
+  byId('pane-run').textContent = 'Run pwd in pane ' + (selectedPane === 0 ? 'A' : 'B');
+};
+byId('pane-run').onclick = () => {
+  byId('pane' + selectedPane).textContent = '$ pwd\n' + paths[selectedPane];
+  tried.add(selectedPane);
+  byId('pane-status').textContent = tried.size === 2 ? 'Same command, two paths. Each shell remembers its own working directory.' : 'Switch to the other pane and compare its answer.';
+};
+const answers = {shell:'Correct. Bash and Fish interpret the commands you type. The same terminal can host either shell.', window:'The window stayed open. Which piece of software reads your commands?', kernel:'The kernel still manages the same operating system. What do Bash and Fish have in common?'};
+byId('quiz').onclick = event => {
+  const button = event.target.closest('button');
+  if (button) byId('answer').textContent = answers[button.dataset.answer];
+};
+</script></body></html>
