@@ -3,9 +3,50 @@
 <title>Getting Help · Little Labs</title>
 <style>
 :root{font:100%/1.55 system-ui,sans-serif;color:#292438;background:#faf9f5}*{box-sizing:border-box}body{margin:0}header,main,footer{max-width:48rem;margin:auto;padding:1rem clamp(1rem,4vw,2rem)}header{display:flex;justify-content:space-between;gap:1rem;align-items:center;border-bottom:1px solid #cfcbd1}a{color:#513a79}header strong{letter-spacing:-.04em}h1,h2{line-height:1.12;letter-spacing:-.045em}h1{font-size:clamp(2.4rem,7vw,4.2rem);margin:.5rem 0}h2{font-size:1.65rem;margin:.5rem 0}main{padding-top:2rem}section{background:white;border:2px solid #292438;border-radius:1rem;padding:clamp(1rem,4vw,1.6rem);margin:1.4rem 0;box-shadow:3px 3px #292438}.tag{font:700 .86rem/1.5 monospace;color:#52446b}p{margin:.7rem 0}.buttons{display:flex;flex-wrap:wrap;gap:.5rem;margin:.9rem 0}button,input{font:inherit}button{padding:.6rem .85rem;border:1px solid #696074;border-radius:.55rem;cursor:pointer;background:#efe8fa;color:#292438}button[aria-pressed=true]{background:#352c45;color:white}button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #8052b5;outline-offset:2px}.term{background:#272335;color:#f4f0ff;border-radius:.7rem;padding:1rem}.term pre{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.55;min-height:3.2rem;margin:.3rem 0}.term label{display:block;font-weight:700}.row{display:flex;gap:.45rem}.row input{min-width:0;flex:1;width:8rem;padding:.55rem;border-radius:.45rem}.row button{font-weight:700}.feedback{background:#e1f0e7;padding:.7rem 1rem;border-radius:.5rem;min-height:2.9rem}.feedback:empty{display:none}code{font-size:1em}.panes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr));gap:.6rem}.panes pre{margin:.3rem 0;white-space:pre-wrap;overflow-wrap:anywhere}.pane{padding:.8rem;border:1px solid #a49aa9;border-radius:.55rem}.pane.active{border:2px solid #563d78;background:#f0e9fa}footer{padding-bottom:3rem}details{margin-top:1rem}summary{cursor:pointer;font-weight:650}
-[hidden]{display:none!important}.reading-card h3{font-size:1.4rem;margin:.6rem 0}.reading-card pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#272335;color:#f4f0ff;border-radius:.55rem;padding:1rem}.reading-card{padding:.4rem 0}.reading-card details{margin:.4rem 0 1rem}textarea{width:100%;font:inherit;display:block;margin:.5rem 0}.buttons a{align-self:center}button:disabled{opacity:.5;cursor:default}#chunk-next{background:#352c45;color:white}</style></head><body><header><strong>›_ Little Labs</strong><a href="../index.html">All Linux lessons</a></header><main>
+[hidden]{display:none!important}.reading-card h3{font-size:1.4rem;margin:.6rem 0}.reading-card pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#272335;color:#f4f0ff;border-radius:.55rem;padding:1rem}.reading-card{padding:.4rem 0}.reading-card details{margin:.4rem 0 1rem}textarea{width:100%;font:inherit;display:block;margin:.5rem 0}.buttons a{align-self:center}button:disabled{opacity:.5;cursor:default}#chunk-next{background:#352c45;color:white}.flash{border:1px solid #665b74;border-radius:.9rem;background:var(--tint);padding:clamp(1rem,4vw,1.6rem);margin:.9rem 0}.flash-mark{display:inline-grid;place-items:center;background:#fff9;border:1px solid #6e6379;border-radius:.5rem;min-width:2.9rem;height:2.6rem;font:700 1.4rem monospace;margin-right:.8rem}.flash h3{font-size:clamp(1.35rem,5vw,1.8rem);margin:.9rem 0 .3rem}.flash summary{padding:.6rem 0}.flash-command{display:block;width:fit-content;border-radius:.4rem;background:#292438;color:white;padding:.4rem .8rem;margin:.4rem 0;font-weight:700}.flash-map{display:grid;gap:.35rem}.flash-map div{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.2rem 1rem;border-bottom:1px solid #ded9e1;padding:.35rem 0}.flash-map dd{margin:0}#deck-next{background:#352c45;color:white}.study-nav{display:flex;gap:1rem;flex-wrap:wrap;margin:1rem 0}
+</style></head><body><header><strong>›_ Little Labs</strong><a href="../index.html">All Linux lessons</a></header><main>
 <span class="tag">Linux Fundamentals · Section 5</span><h1>Getting Help</h1>
 <p>You know what you want Linux to do. How do you find the right command or option? Start with one small mystery: a file seems to be missing.</p>
+<nav class="study-nav" aria-label="Study modes"><a href="#flashcards">Flashcards</a><a href="#guided-reading">Read in chunks</a><a href="#practice">Practice terminal</a></nav>
+<section id="flashcards" aria-labelledby="flash-title"><h2 id="flash-title">Which help do I need?</h2><p>Read the situation, guess the command, then reveal it.</p>
+<article class="flash" style="--tint:#fff0c2" data-flash>
+<span class="flash-mark" aria-hidden="true">?</span><span class="tag">Card 1 of 7</span>
+<h3 tabindex="-1">I forgot the name</h3><p>You want a calendar in the terminal. You remember “calendar” but have forgotten the command. What could you type first?</p>
+<details><summary>Reveal answer</summary><code class="flash-command">apropos calendar</code><p>Search the names and short descriptions of installed manual pages for a keyword. If cal appears in the results, open man cal next.</p></details>
+</article>
+<article class="flash" style="--tint:#e9dcfa" data-flash>
+<span class="flash-mark" aria-hidden="true">§</span><span class="tag">Card 2 of 7</span>
+<h3 tabindex="-1">I need the manual</h3><p>You know the command is ls. You want to read how it works and what its options mean. Where do you look?</p>
+<details><summary>Reveal answer</summary><code class="flash-command">man ls</code><p>Open the installed manual for ls. In the usual viewer, type /almost-all and press Enter to find that option. Press q to leave.</p></details>
+</article>
+<article class="flash" style="--tint:#d6eee7" data-flash>
+<span class="flash-mark" aria-hidden="true">--</span><span class="tag">Card 3 of 7</span>
+<h3 tabindex="-1">I forgot a flag</h3><p>You already use ls. You just need a reminder of the flag that shows hidden files. How can ls print its own guide?</p>
+<details><summary>Reveal answer</summary><code class="flash-command">ls --help</code><p>Many programs accept --help and print usage and options. In the GNU ls output, look for -a, --all. Then try ls -a.</p></details>
+</article>
+<article class="flash" style="--tint:#deebfc" data-flash>
+<span class="flash-mark" aria-hidden="true">=</span><span class="tag">Card 4 of 7</span>
+<h3 tabindex="-1">I need a definition</h3><p>Someone mentions chmod. You only want a one-line description before deciding whether to read more. Which lookup fits?</p>
+<details><summary>Reveal answer</summary><code class="flash-command">whatis chmod</code><p>Look up a manual page by name and print its short description. Here you learn that chmod changes file mode bits, including permissions.</p></details>
+</article>
+<article class="flash" style="--tint:#f9dfd8" data-flash>
+<span class="flash-mark" aria-hidden="true">&gt;_</span><span class="tag">Card 5 of 7</span>
+<h3 tabindex="-1">It’s a Bash built-in</h3><p>You are using Bash. You want to understand what cd - does. How can you ask Bash about its own cd command?</p>
+<details><summary>Reveal answer</summary><code class="flash-command">help cd</code><p>Bash provides help for its built-in commands. Its cd help explains that a single dash switches to the previous working directory.</p></details>
+</article>
+<article class="flash" style="--tint:#e2e9fd" data-flash>
+<span class="flash-mark" aria-hidden="true">-h</span><span class="tag">Card 6 of 7</span>
+<h3 tabindex="-1">Does -h mean help?</h3><p>A friend uses curl -h to see help. What would adding -h to ls -l do on GNU/Linux?</p>
+<details><summary>Reveal answer</summary><code class="flash-command">ls -lh</code><p>It displays sizes in readable units such as K or M. curl accepts -h for help. Each tool chooses its own flags, so check the help for that specific tool.</p></details>
+</article>
+<article class="flash" style="--tint:#e8ecca" data-flash>
+<span class="flash-mark" aria-hidden="true">[ ]</span><span class="tag">Card 7 of 7</span>
+<h3 tabindex="-1">I need a breakdown</h3><p>You see ls -lh notes. You want to understand each piece. Where can you explore the command visually?</p>
+<details><summary>Reveal answer</summary><code class="flash-command">explainshell.com</code><p>Enter the example in explainshell. Read it in pieces: ls lists entries, -l selects the long format, -h formats sizes, and notes is the directory. Use man ls for the behavior of your installed version.</p></details>
+</article>
+<nav class="buttons" id="deck-nav" aria-label="Flashcard controls" hidden><button id="deck-back">Previous card</button><button id="deck-next">Next card</button></nav>
+<details><summary>Show the quick reference</summary><dl class="flash-map"><div><dt>I forgot the name</dt><dd><code>apropos calendar</code></dd></div><div><dt>I need the manual</dt><dd><code>man ls</code></dd></div><div><dt>I forgot a flag</dt><dd><code>ls --help</code></dd></div><div><dt>I need a definition</dt><dd><code>whatis chmod</code></dd></div><div><dt>It’s a Bash built-in</dt><dd><code>help cd</code></dd></div><div><dt>Does -h mean help?</dt><dd><code>ls -lh</code></dd></div><div><dt>I need a breakdown</dt><dd><code>explainshell.com</code></dd></div></dl></details>
+</section>
 <section id="guided-reading" aria-labelledby="guide-title"><h2 id="guide-title">Read in chunks</h2><p>One idea, one example, one quick check. Your place is saved in this browser.</p>
 <article class="reading-card" data-chunk><p class="tag">Chunk 1 of 7</p><h3 tabindex="-1">Start with a folder</h3><p>You have a folder named <code>notes</code>. Running <code>ls notes</code> shows its visible entries. A file whose name starts with a dot, such as <code>.draft</code>, is hidden from the default listing.</p><pre>$ ls notes
 ideas.txt   week-one.txt</pre><p><strong>Quick check</strong> · Does this prove that the folder contains only two files?</p><details><summary>Reveal answer</summary><p>No. You’ve seen the default listing. The next step is to look up which option shows hidden entries.</p></details></article>
@@ -99,4 +140,21 @@ byId('split-text').onclick = () => {
 };
 byId('paste-prev').onclick = () => { if (passageIndex > 0) { passageIndex--; showPassage(); } };
 byId('paste-next').onclick = () => { if (passageIndex + 1 < passages.length) { passageIndex++; showPassage(); } };
+
+const deck = Array.from(document.querySelectorAll('[data-flash]'));
+let cardIndex = 0;
+function displayCard(index, focusCard) {
+  cardIndex = index;
+  deck.forEach((card, i) => {
+    card.hidden = i !== index;
+    card.querySelector('details').open = false;
+  });
+  byId('deck-back').disabled = index === 0;
+  byId('deck-next').textContent = index === deck.length - 1 ? 'Start again' : 'Next card';
+  if (focusCard) deck[index].querySelector('h3').focus();
+}
+byId('deck-nav').hidden = false;
+byId('deck-back').onclick = () => displayCard(Math.max(0, cardIndex - 1), true);
+byId('deck-next').onclick = () => displayCard((cardIndex + 1) % deck.length, true);
+displayCard(0, false);
 </script></body></html>
