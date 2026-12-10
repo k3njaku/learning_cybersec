@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Getting Help · Little Labs</title>
+<style>
+:root{font:100%/1.55 system-ui,sans-serif;color:#292438;background:#faf9f5}*{box-sizing:border-box}body{margin:0}header,main,footer{max-width:48rem;margin:auto;padding:1rem clamp(1rem,4vw,2rem)}header{display:flex;justify-content:space-between;gap:1rem;align-items:center;border-bottom:1px solid #cfcbd1}a{color:#513a79}header strong{letter-spacing:-.04em}h1,h2{line-height:1.12;letter-spacing:-.045em}h1{font-size:clamp(2.4rem,7vw,4.2rem);margin:.5rem 0}h2{font-size:1.65rem;margin:.5rem 0}main{padding-top:2rem}section{background:white;border:2px solid #292438;border-radius:1rem;padding:clamp(1rem,4vw,1.6rem);margin:1.4rem 0;box-shadow:3px 3px #292438}.tag{font:700 .86rem/1.5 monospace;color:#52446b}p{margin:.7rem 0}.buttons{display:flex;flex-wrap:wrap;gap:.5rem;margin:.9rem 0}button,input{font:inherit}button{padding:.6rem .85rem;border:1px solid #696074;border-radius:.55rem;cursor:pointer;background:#efe8fa;color:#292438}button[aria-pressed=true]{background:#352c45;color:white}button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #8052b5;outline-offset:2px}.term{background:#272335;color:#f4f0ff;border-radius:.7rem;padding:1rem}.term pre{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.55;min-height:3.2rem;margin:.3rem 0}.term label{display:block;font-weight:700}.row{display:flex;gap:.45rem}.row input{min-width:0;flex:1;width:8rem;padding:.55rem;border-radius:.45rem}.row button{font-weight:700}.feedback{background:#e1f0e7;padding:.7rem 1rem;border-radius:.5rem;min-height:2.9rem}.feedback:empty{display:none}code{font-size:1em}.panes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr));gap:.6rem}.panes pre{margin:.3rem 0;white-space:pre-wrap;overflow-wrap:anywhere}.pane{padding:.8rem;border:1px solid #a49aa9;border-radius:.55rem}.pane.active{border:2px solid #563d78;background:#f0e9fa}footer{padding-bottom:3rem}details{margin-top:1rem}summary{cursor:pointer;font-weight:650}
+[hidden]{display:none!important}.reading-card h3{font-size:1.4rem;margin:.6rem 0}.reading-card pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#272335;color:#f4f0ff;border-radius:.55rem;padding:1rem}.reading-card{padding:.4rem 0}.reading-card details{margin:.4rem 0 1rem}textarea{width:100%;font:inherit;display:block;margin:.5rem 0}.buttons a{align-self:center}button:disabled{opacity:.5;cursor:default}#chunk-next{background:#352c45;color:white}</style></head><body><header><strong>›_ Little Labs</strong><a href="../index.html">All Linux lessons</a></header><main>
+<span class="tag">Linux Fundamentals · Section 5</span><h1>Getting Help</h1>
+<p>You know what you want Linux to do. How do you find the right command or option? Start with one small mystery: a file seems to be missing.</p>
+<section id="guided-reading" aria-labelledby="guide-title"><h2 id="guide-title">Read in chunks</h2><p>One idea, one example, one quick check. Your place is saved in this browser.</p>
+<article class="reading-card" data-chunk><p class="tag">Chunk 1 of 7</p><h3 tabindex="-1">Start with a folder</h3><p>You have a folder named <code>notes</code>. Running <code>ls notes</code> shows its visible entries. A file whose name starts with a dot, such as <code>.draft</code>, is hidden from the default listing.</p><pre>$ ls notes
+ideas.txt   week-one.txt</pre><p><strong>Quick check</strong> · Does this prove that the folder contains only two files?</p><details><summary>Reveal answer</summary><p>No. You’ve seen the default listing. The next step is to look up which option shows hidden entries.</p></details></article>
+<article class="reading-card" data-chunk><p class="tag">Chunk 2 of 7</p><h3 tabindex="-1">Open the manual</h3><p>When you know the command’s name, type <code>man</code> followed by that name. In the manual, <strong>NAME</strong> gives the purpose, <strong>SYNOPSIS</strong> shows how to write the command, and <strong>DESCRIPTION</strong> explains its behavior and options.</p><pre>$ man ls
+SYNOPSIS
+    ls [OPTION]... [FILE]...</pre><p><strong>Quick check</strong> · Do you type the square brackets?</p><details><summary>Reveal answer</summary><p>No. Brackets mark optional parts. The dots mean a part can repeat. Both <code>ls</code> and <code>ls -A notes</code> fit that pattern.</p></details></article>
+<article class="reading-card" data-chunk><p class="tag">Chunk 3 of 7</p><h3 tabindex="-1">Find one option and leave</h3><p>In the usual <code>less</code> manual viewer, type <code>/almost-all</code> and press Enter to search. Press <code>n</code> for the next match or <code>q</code> to quit. Back at the prompt, try the option you found.</p><pre>$ ls -A notes
+.draft   ideas.txt   week-one.txt</pre><p><strong>Quick check</strong> · How does uppercase <code>-A</code> differ from lowercase <code>-a</code>?</p><details><summary>Reveal answer</summary><p>Both include hidden files. Lowercase <code>-a</code> also lists <code>.</code> (the directory itself) and <code>..</code> (its parent). Uppercase <code>-A</code> leaves those two out.</p></details></article>
+<article class="reading-card" data-chunk><p class="tag">Chunk 4 of 7</p><h3 tabindex="-1">Ask the command for a reminder</h3><p>Many programs print a usage summary with <code>--help</code>. Try <code>ls --help</code> when you know the command and need a flag. A short option and a long option shown together are often two spellings of the same instruction.</p><pre>$ ls --help
+  -A, --almost-all</pre><p><strong>Quick check</strong> · What’s the longer way to write <code>ls -A notes</code>?</p><details><summary>Reveal answer</summary><p><code>ls --almost-all notes</code>. The directory is still the argument. Only the spelling of the option changed.</p></details></article>
+<article class="reading-card" data-chunk><p class="tag">Chunk 5 of 7</p><h3 tabindex="-1">Check what -h means</h3><p>Some tools use <code>-h</code> for help. For example, <code>curl -h</code> prints help. Options belong to each program, so the same letter can have a different meaning elsewhere.</p><pre>curl -h
+ls -lh notes</pre><p><strong>Quick check</strong> · What does the <code>h</code> change in the second command on GNU/Linux?</p><details><summary>Reveal answer</summary><p>With <code>ls -l</code>, file sizes appear in the long listing. Adding <code>-h</code> makes them easier to read, for example <code>4.0K</code>.</p></details></article>
+<article class="reading-card" data-chunk><p class="tag">Chunk 6 of 7</p><h3 tabindex="-1">Search when you forget the name</h3><p>You remember a task but can’t recall the tool. <code>apropos</code> searches installed manual page names and their short descriptions. Scan the results, then open the manual for a promising match.</p><pre>$ apropos calendar
+$ man cal</pre><p><strong>Quick check</strong> · What if <code>apropos</code> finds nothing?</p><details><summary>Reveal answer</summary><p>Try a broader keyword. Results also depend on which manuals and search index are installed. The number beside a result, such as <code>cal (1)</code>, is its manual section.</p></details></article>
+<article class="reading-card" data-chunk><p class="tag">Chunk 7 of 7</p><h3 tabindex="-1">Take a longer command apart</h3><p>Read <code>ls -lh notes</code> in pieces. <code>ls</code> lists entries. <code>-l</code> asks for details. <code>-h</code> formats sizes. <code>notes</code> names the folder. You can use <a href="https://explainshell.com/" target="_blank" rel="noopener">explainshell</a> to explore the pieces of a command, then check your installed version’s manual.</p><pre>ls   -l   -h   notes</pre><p><strong>Quick check</strong> · Which piece would you change to inspect your Downloads folder?</p><details><summary>Reveal answer</summary><p>The path. Try <code>ls -lh ~/Downloads</code>. You’ve changed where the command looks while keeping the same output format.</p></details></article>
+<nav class="buttons" aria-label="Reading controls" id="reading-controls" hidden><button id="chunk-prev">Previous</button><button id="chunk-next">Next chunk</button><a id="chunk-practice" href="#practice" hidden>Try the exercises</a></nav>
+<details><summary>Read the original wording in chunks</summary><p>Open the <a href="https://academy.hackthebox.com/app/module/18/section/67" target="_blank" rel="noopener">HTB lesson</a>, copy the passage you want to study, and paste it here. Your text stays in this tab until you close or reload it.</p>
+<label for="own-passage">Your lesson text</label><textarea id="own-passage" rows="4"></textarea><button id="split-text">Read my text</button><p id="paste-status" role="status"></p><div id="paste-reader" hidden><p id="paste-card"></p><div class="buttons"><button id="paste-prev">Previous passage</button><button id="paste-next">Next passage</button></div></div></details></section>
+<section id="practice"><h2>Find the missing note</h2><p>You saved <code>.draft</code> in <code>notes</code>, but the default listing looks empty of drafts. Use this simulated terminal to find the file. Can you show it while leaving out <code>.</code> and <code>..</code>?</p>
+<div class="buttons" id="commands"><button>ls notes</button><button>ls --help</button><button>ls -A notes</button><button>ls -a notes</button><button>man ls</button><button>apropos calendar</button><button>curl -h</button></div>
+<div class="term"><form id="run"><label for="cmd">Type a command or tap one above</label><div class="row"><input id="cmd" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="ls notes"><button>Run</button></div></form><pre id="output" role="status">Ready.</pre></div><p id="feedback" class="feedback" role="status"></p></section>
+</main><footer><a href="https://academy.hackthebox.com/app/module/18/section/67" target="_blank" rel="noopener">Read section 67 on HTB Academy</a></footer>
+<script>
+const byId = id => document.getElementById(id);
+const entries = new Map([
+  ['ls notes','ideas.txt   week-one.txt'],
+  ['ls --help','-a, --all         Include hidden entries and . and ..\n-A, --almost-all  Include hidden entries, omitting . and ..'],
+  ['man ls','LS(1) · practice excerpt\nNAME: ls lists directory entries\nSYNOPSIS: ls [OPTION]... [FILE]...\n-A includes hidden files and skips . and ..'],
+  ['ls -A notes','.draft   ideas.txt   week-one.txt'],
+  ['ls -a notes','.   ..   .draft   ideas.txt   week-one.txt'],
+  ['apropos calendar','Example match: cal (1) — display a calendar'],
+  ['curl -h','curl help · practice excerpt\nUsage: curl [options...] <url>']
+]);
+function run(input) {
+  const raw = input.trim().replace(/\s+/g, ' ');
+  const normalized = raw.replace(/^ls --almost-all /, 'ls -A ').replace(/^ls --all /, 'ls -a ');
+  byId('output').textContent = '$ ' + raw + '\n' + (entries.get(normalized) ?? 'Try one of the example commands above.');
+  let hint = '';
+  if (normalized === 'ls notes') hint = 'Two visible entries. Check ls --help for a way to see dotfiles.';
+  if (normalized === 'ls -a notes') hint = 'You found .draft. Which flag would also skip the two directory shortcuts?';
+  if (normalized === 'ls -A notes') hint = 'Solved. You found .draft and kept . and .. out of the listing.';
+  byId('feedback').textContent = hint;
+}
+byId('run').onsubmit = event => { event.preventDefault(); run(byId('cmd').value); };
+byId('commands').onclick = event => {
+  const button = event.target.closest('button');
+  if (button) { byId('cmd').value = button.textContent; run(button.textContent); }
+};
+const chunks = Array.from(document.querySelectorAll('[data-chunk]'));
+const bookmark = 'little-labs.section67.reading.v1';
+let current = 0;
+try {
+  const saved = Number(localStorage.getItem(bookmark));
+  if (Number.isInteger(saved) && saved >= 0 && saved < chunks.length) current = saved;
+} catch {}
+function showChunk(index, focusHeading) {
+  current = Math.max(0, Math.min(chunks.length - 1, index));
+  chunks.forEach((card, n) => { card.hidden = n !== current; });
+  byId('chunk-prev').disabled = current === 0;
+  byId('chunk-next').hidden = current === chunks.length - 1;
+  byId('chunk-practice').hidden = current !== chunks.length - 1;
+  if (focusHeading) chunks[current].querySelector('h3').focus();
+  try { localStorage.setItem(bookmark, String(current)); } catch {}
+}
+byId('reading-controls').hidden = false;
+byId('chunk-prev').onclick = () => showChunk(current - 1, true);
+byId('chunk-next').onclick = () => showChunk(current + 1, true);
+showChunk(current, false);
+
+let passages = [];
+let passageIndex = 0;
+function showPassage() {
+  byId('paste-status').textContent = 'Passage ' + (passageIndex + 1) + ' of ' + passages.length;
+  byId('paste-card').textContent = passages[passageIndex];
+  byId('paste-prev').disabled = passageIndex === 0;
+  byId('paste-next').disabled = passageIndex === passages.length - 1;
+}
+byId('split-text').onclick = () => {
+  const source = byId('own-passage').value.trim();
+  passages = [];
+  passageIndex = 0;
+  for (const paragraph of source.split(/\n\s*\n/)) {
+    const words = paragraph.match(/\S+/g) || [];
+    for (let start = 0; start < words.length; start += 65) {
+      passages.push(words.slice(start, start + 65).join(' '));
+    }
+  }
+  byId('paste-reader').hidden = !passages.length;
+  if (passages.length) showPassage();
+  else byId('paste-status').textContent = 'Paste some lesson text first.';
+};
+byId('paste-prev').onclick = () => { if (passageIndex > 0) { passageIndex--; showPassage(); } };
+byId('paste-next').onclick = () => { if (passageIndex + 1 < passages.length) { passageIndex++; showPassage(); } };
+</script></body></html>
