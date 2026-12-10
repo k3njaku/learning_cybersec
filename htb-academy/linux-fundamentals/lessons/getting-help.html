@@ -4,11 +4,40 @@
 <style>
 :root{font:100%/1.55 system-ui,sans-serif;color:#292438;background:#faf9f5}*{box-sizing:border-box}body{margin:0}header,main,footer{max-width:48rem;margin:auto;padding:1rem clamp(1rem,4vw,2rem)}header{display:flex;justify-content:space-between;gap:1rem;align-items:center;border-bottom:1px solid #cfcbd1}a{color:#513a79}header strong{letter-spacing:-.04em}h1,h2{line-height:1.12;letter-spacing:-.045em}h1{font-size:clamp(2.4rem,7vw,4.2rem);margin:.5rem 0}h2{font-size:1.65rem;margin:.5rem 0}main{padding-top:2rem}section{background:white;border:2px solid #292438;border-radius:1rem;padding:clamp(1rem,4vw,1.6rem);margin:1.4rem 0;box-shadow:3px 3px #292438}.tag{font:700 .86rem/1.5 monospace;color:#52446b}p{margin:.7rem 0}.buttons{display:flex;flex-wrap:wrap;gap:.5rem;margin:.9rem 0}button,input{font:inherit}button{padding:.6rem .85rem;border:1px solid #696074;border-radius:.55rem;cursor:pointer;background:#efe8fa;color:#292438}button[aria-pressed=true]{background:#352c45;color:white}button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #8052b5;outline-offset:2px}.term{background:#272335;color:#f4f0ff;border-radius:.7rem;padding:1rem}.term pre{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.55;min-height:3.2rem;margin:.3rem 0}.term label{display:block;font-weight:700}.row{display:flex;gap:.45rem}.row input{min-width:0;flex:1;width:8rem;padding:.55rem;border-radius:.45rem}.row button{font-weight:700}.feedback{background:#e1f0e7;padding:.7rem 1rem;border-radius:.5rem;min-height:2.9rem}.feedback:empty{display:none}code{font-size:1em}.panes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr));gap:.6rem}.panes pre{margin:.3rem 0;white-space:pre-wrap;overflow-wrap:anywhere}.pane{padding:.8rem;border:1px solid #a49aa9;border-radius:.55rem}.pane.active{border:2px solid #563d78;background:#f0e9fa}footer{padding-bottom:3rem}details{margin-top:1rem}summary{cursor:pointer;font-weight:650}
 [hidden]{display:none!important}.reading-card h3{font-size:1.4rem;margin:.6rem 0}.reading-card pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#272335;color:#f4f0ff;border-radius:.55rem;padding:1rem}.reading-card{padding:.4rem 0}.reading-card details{margin:.4rem 0 1rem}textarea{width:100%;font:inherit;display:block;margin:.5rem 0}.buttons a{align-self:center}button:disabled{opacity:.5;cursor:default}#chunk-next{background:#352c45;color:white}.flash{border:1px solid #665b74;border-radius:.9rem;background:var(--tint);padding:clamp(1rem,4vw,1.6rem);margin:.9rem 0}.flash-mark{display:inline-grid;place-items:center;background:#fff9;border:1px solid #6e6379;border-radius:.5rem;min-width:2.9rem;height:2.6rem;font:700 1.4rem monospace;margin-right:.8rem}.flash h3{font-size:clamp(1.35rem,5vw,1.8rem);margin:.9rem 0 .3rem}.flash summary{padding:.6rem 0}.flash-command{display:block;width:fit-content;border-radius:.4rem;background:#292438;color:white;padding:.4rem .8rem;margin:.4rem 0;font-weight:700}.flash-map{display:grid;gap:.35rem}.flash-map div{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.2rem 1rem;border-bottom:1px solid #ded9e1;padding:.35rem 0}.flash-map dd{margin:0}#deck-next{background:#352c45;color:white}.study-nav{display:flex;gap:1rem;flex-wrap:wrap;margin:1rem 0}
+
+#flashcards{background:#141a24;color:#eef6ff;border:1px solid #354251;border-radius:1.3rem;box-shadow:0 8px 0 #d7d5e0;padding:clamp(1rem,4vw,2rem);scroll-margin-top:.75rem}
+#flashcards h2{font:800 clamp(2rem,7vw,3.65rem)/1.02 system-ui;letter-spacing:-.065em;margin:.3rem 0 1rem}
+#flashcards .console-top,#flashcards .signal{font:650 .84rem/1.5 ui-monospace,monospace;color:#9fe2d2}
+#flashcards .console-top{display:flex;justify-content:space-between;gap:.5rem;align-items:center}
+#track{display:flex;gap:5px;margin:.8rem 0 1.15rem}#track span{height:6px;flex:1;background:#3c485a;border-radius:6px}#track .done{background:#74e3b2}#track .now{background:#ffc671}
+#mission{font-weight:720;font-size:clamp(1.15rem,3.8vw,1.5rem);line-height:1.32;margin:.8rem 0}
+#screen{background:#0a1018;border:1px solid #405265;border-radius:.75rem;padding:1rem;margin:.9rem 0}
+#screen pre{color:#c3ecd4;min-height:3rem;font:1rem/1.55 ui-monospace,monospace;margin:.5rem 0 0;white-space:pre-wrap;overflow-wrap:anywhere}
+#choices{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,10rem),1fr));gap:.55rem}
+#flashcards #choices button,#flashcards #pieces button{background:#233244;color:#f1f6fb;border:1px solid #6a8095;font-family:ui-monospace,monospace;text-align:left;min-height:46px}
+#flashcards #choices button:hover,#flashcards #pieces button:hover{border-color:#8de4d0;background:#314355}
+#flashcards .game-controls{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap;margin-top:.85rem}
+#flashcards .game-controls button{background:#263140;color:#ecf2ff;border-color:#718091}
+#flashcards #advance,#flashcards #execute{background:#91f1c1;color:#10392b;border-color:#91f1c1;font-weight:750}
+#feedback-game{color:#ffcf85;margin:.65rem 0}#feedback-game.solved{color:#9cf2c1}
+#flashcards .flash{color:#292438}#flashcards .tag{color:#52446b}#flashcards .flash-map div{border-color:#405062}
+#assembly{display:block;background:#1d2936;color:white;border-radius:.35rem;padding:.55rem .8rem;min-height:2.5rem}
+#pieces{display:flex;gap:.5rem;flex-wrap:wrap;margin:.5rem 0}
+@media(prefers-reduced-motion:no-preference){#flashcards .change{animation:console-in .2s ease-out}@keyframes console-in{from{opacity:.2;transform:translateY(4px)}to{opacity:1;transform:none}}}
 </style></head><body><header><strong>›_ Little Labs</strong><a href="../index.html">All Linux lessons</a></header><main>
 <span class="tag">Linux Fundamentals · Section 5</span><h1>Getting Help</h1>
 <p>You know what you want Linux to do. How do you find the right command or option? Start with one small mystery: a file seems to be missing.</p>
-<nav class="study-nav" aria-label="Study modes"><a href="#flashcards">Flashcards</a><a href="#guided-reading">Read in chunks</a><a href="#practice">Practice terminal</a></nav>
-<section id="flashcards" aria-labelledby="flash-title"><h2 id="flash-title">Which help do I need?</h2><p>Read the situation, guess the command, then reveal it.</p>
+<nav class="study-nav" aria-label="Study modes"><a href="#flashcards">Play terminal challenge</a><a href="#guided-reading">Read in chunks</a><a href="#practice">Practice terminal</a></nav>
+<section id="flashcards" aria-labelledby="flash-title"><div id="game" hidden>
+<div class="console-top"><span>Little Labs / terminal simulator</span><span id="round"></span></div>
+<h2 id="flash-title">The missing note</h2><div id="track" aria-hidden="true"></div>
+<h3 id="mission" tabindex="-1"></h3>
+<div id="screen"><div class="signal" id="signal"></div><pre id="transcript" aria-live="polite"></pre></div>
+<div id="choices" aria-label="Command choices"></div>
+<div id="builder" hidden><code id="assembly" aria-live="polite"></code><div id="pieces"></div><div class="game-controls"><button id="undo">Undo</button><button id="execute">Run command</button></div></div>
+<p id="feedback-game" role="status"></p>
+<div class="game-controls"><button id="clue">Hint</button><button id="advance" hidden>Continue</button></div>
+</div><details><summary>Review the seven flashcards</summary><p>Read the situation, guess the command, then reveal it.</p>
 <article class="flash" style="--tint:#fff0c2" data-flash>
 <span class="flash-mark" aria-hidden="true">?</span><span class="tag">Card 1 of 7</span>
 <h3 tabindex="-1">I forgot the name</h3><p>You want a calendar in the terminal. You remember “calendar” but have forgotten the command. What could you type first?</p>
@@ -45,7 +74,7 @@
 <details><summary>Reveal answer</summary><code class="flash-command">explainshell.com</code><p>Enter the example in explainshell. Read it in pieces: ls lists entries, -l selects the long format, -h formats sizes, and notes is the directory. Use man ls for the behavior of your installed version.</p></details>
 </article>
 <nav class="buttons" id="deck-nav" aria-label="Flashcard controls" hidden><button id="deck-back">Previous card</button><button id="deck-next">Next card</button></nav>
-<details><summary>Show the quick reference</summary><dl class="flash-map"><div><dt>I forgot the name</dt><dd><code>apropos calendar</code></dd></div><div><dt>I need the manual</dt><dd><code>man ls</code></dd></div><div><dt>I forgot a flag</dt><dd><code>ls --help</code></dd></div><div><dt>I need a definition</dt><dd><code>whatis chmod</code></dd></div><div><dt>It’s a Bash built-in</dt><dd><code>help cd</code></dd></div><div><dt>Does -h mean help?</dt><dd><code>ls -lh</code></dd></div><div><dt>I need a breakdown</dt><dd><code>explainshell.com</code></dd></div></dl></details>
+</details><details><summary>Show the quick reference</summary><dl class="flash-map"><div><dt>I forgot the name</dt><dd><code>apropos calendar</code></dd></div><div><dt>I need the manual</dt><dd><code>man ls</code></dd></div><div><dt>I forgot a flag</dt><dd><code>ls --help</code></dd></div><div><dt>I need a definition</dt><dd><code>whatis chmod</code></dd></div><div><dt>It’s a Bash built-in</dt><dd><code>help cd</code></dd></div><div><dt>Does -h mean help?</dt><dd><code>ls -lh</code></dd></div><div><dt>I need a breakdown</dt><dd><code>explainshell.com</code></dd></div></dl></details>
 </section>
 <section id="guided-reading" aria-labelledby="guide-title"><h2 id="guide-title">Read in chunks</h2><p>One idea, one example, one quick check. Your place is saved in this browser.</p>
 <article class="reading-card" data-chunk><p class="tag">Chunk 1 of 7</p><h3 tabindex="-1">Start with a folder</h3><p>You have a folder named <code>notes</code>. Running <code>ls notes</code> shows its visible entries. A file whose name starts with a dot, such as <code>.draft</code>, is hidden from the default listing.</p><pre>$ ls notes
@@ -157,4 +186,213 @@ byId('deck-nav').hidden = false;
 byId('deck-back').onclick = () => displayCard(Math.max(0, cardIndex - 1), true);
 byId('deck-next').onclick = () => displayCard((cardIndex + 1) % deck.length, true);
 displayCard(0, false);
+
+const missions = [
+  {
+    "q": "Your note is somewhere in ~/notes. Find a command for listing directory contents. You only remember the word “directory”.",
+    "before": "$ pwd\n/home/learner/notes",
+    "opts": [
+      "whatis directory",
+      "apropos directory",
+      "help directory"
+    ],
+    "ok": "apropos directory",
+    "after": "Manual index · selected match\nls (1) — list directory contents",
+    "hint": "Which help tool searches descriptions by keyword?",
+    "miss": [
+      "whatis looks up a manual entry by name. What if you only know a topic?",
+      "",
+      "Bash help looks up built-ins by name. Try searching the manual index."
+    ],
+    "win": "The search turned up ls. Take that name to the next task."
+  },
+  {
+    "q": "ls turned up in your search. Get its one-line definition before opening a whole manual.",
+    "before": "Candidate from the index: ls (1)",
+    "opts": [
+      "ls",
+      "man ls",
+      "whatis ls"
+    ],
+    "ok": "whatis ls",
+    "after": "ls (1) — list directory contents",
+    "hint": "Read the question as “What is ls?”",
+    "miss": [
+      "Running ls would show the files in this directory. You want its definition.",
+      "man ls opens the full manual. Which lookup gives just its one-line description?",
+      ""
+    ],
+    "win": "Now you know what ls does. Let’s inspect the folder."
+  },
+  {
+    "q": "The plain listing misses your draft. Ask GNU ls itself to print a quick list of options.",
+    "before": "$ ls\noutline.txt   reading.txt",
+    "opts": [
+      "ls --help",
+      "ls -h",
+      "help ls"
+    ],
+    "ok": "ls --help",
+    "after": "Selected options\n-a, --all         include dot entries\n-A, --almost-all  include dotfiles, skip . and ..\n-l                use the long listing format",
+    "hint": "Many GNU commands accept a long option named help.",
+    "miss": [
+      "",
+      "For GNU ls, -h formats sizes when sizes are shown. It means something different in curl.",
+      "Bash help describes built-ins. GNU ls is an external program."
+    ],
+    "win": "The draft might start with a dot. The uppercase -A flag will show it."
+  },
+  {
+    "q": "Build a command to show dotfiles in the current folder while skipping the two directory shortcuts. Tap the pieces in order, then run it.",
+    "before": "Working directory: ~/notes\nAvailable flags: -a, -A, -l",
+    "parts": [
+      "-a",
+      "ls",
+      "-A",
+      "-l"
+    ],
+    "ok": "ls -A",
+    "after": ".draft   outline.txt   reading.txt",
+    "hint": "Start with ls. Then choose the uppercase flag from the previous output.",
+    "win": "Found it! The leading dot hid .draft from the default listing."
+  },
+  {
+    "q": "Before naming the file in your notes, open the detailed manual to check what ls -lh would show.",
+    "before": "$ ls -lh\nWhat do those two letters change?",
+    "opts": [
+      "curl -h",
+      "man ls",
+      "apropos size"
+    ],
+    "ok": "man ls",
+    "after": "LS(1) · practice excerpt\n-l    show a long listing\n-h    use human-readable sizes with -l\nq     leave the manual viewer",
+    "hint": "You know the tool’s name and want its full documentation.",
+    "miss": [
+      "That opens help for curl. You’re investigating ls.",
+      "",
+      "That searches many manual entries. You already have the program name."
+    ],
+    "win": "-lh combines -l and -h. Now inspect the recovered file by name."
+  },
+  {
+    "q": "Build the command that shows a long listing with readable sizes for .draft only.",
+    "before": "Command shape: program  options  filename",
+    "parts": [
+      ".draft",
+      "-lh",
+      "ls",
+      "-A"
+    ],
+    "ok": "ls -lh .draft",
+    "after": "-rw-r--r--  1 learner learner  4.0K  Dec 10 09:12  .draft",
+    "hint": "Use ls first, add -lh for the format, then name the file.",
+    "win": "You can now read ls -lh .draft piece by piece. The file is 4.0K in this simulation."
+  },
+  {
+    "q": "You change into ~/archive and want to jump back. Which help command explains cd - inside Bash?",
+    "before": "$ cd ~/archive\n$ pwd\n/home/learner/archive",
+    "opts": [
+      "whatis archive",
+      "ls --help",
+      "help cd"
+    ],
+    "ok": "help cd",
+    "after": "Bash built-in · cd\nA single dash selects the previous working directory.\n\n$ cd -\n/home/learner/notes",
+    "hint": "cd is built into Bash. Ask the shell about its own command.",
+    "miss": [
+      "archive is a folder in this example. You need help with cd.",
+      "That displays the options of ls. Which command are you trying to understand?",
+      ""
+    ],
+    "win": "Back in ~/notes with the missing file identified."
+  }
+];
+let missionIndex = 0;
+let assembled = [];
+let solved = false;
+let firstTry = 0;
+let attempted = false;
+const output = byId('transcript');
+const gameFeedback = byId('feedback-game');
+function gameButton(label, action) {
+  const button = document.createElement('button');
+  button.type = 'button';
+  button.textContent = label;
+  button.onclick = action;
+  return button;
+}
+function showAssembly() {
+  byId('assembly').textContent = '$ ' + (assembled.join(' ') || '…');
+  byId('undo').disabled = assembled.length === 0;
+  byId('execute').disabled = assembled.length === 0;
+}
+function tryCommand(command) {
+  if (solved) return;
+  const task = missions[missionIndex];
+  if (command !== task.ok) {
+    attempted = true;
+    const advice = task.parts ? 'Check the command order and flags. Use Undo to change your last piece.' : task.miss[task.opts.indexOf(command)];
+    gameFeedback.textContent = advice;
+    return;
+  }
+  if (!attempted) firstTry++;
+  solved = true;
+  output.textContent = '$ ' + command + '\n' + task.after;
+  gameFeedback.textContent = task.win;
+  gameFeedback.classList.add('solved');
+  byId('choices').hidden = true;
+  byId('builder').hidden = true;
+  byId('clue').hidden = true;
+  byId('advance').hidden = false;
+  byId('advance').textContent = missionIndex === missions.length - 1 ? 'See results' : 'Continue';
+  byId('advance').focus({preventScroll:true});
+  byId('track').children[missionIndex].className = 'done';
+}
+function renderMission(moveFocus) {
+  const task = missions[missionIndex];
+  solved = false;
+  attempted = false;
+  assembled = [];
+  byId('track').replaceChildren(...missions.map((_, i) => {
+    const pip = document.createElement('span');
+    pip.className = i < missionIndex ? 'done' : i === missionIndex ? 'now' : '';
+    return pip;
+  }));
+  byId('round').textContent = (missionIndex+1) + ' / ' + missions.length;
+  byId('mission').textContent = task.q;
+  byId('signal').textContent = 'learner @ studybox';
+  output.textContent = task.before;
+  gameFeedback.textContent = '';
+  gameFeedback.classList.remove('solved');
+  byId('advance').hidden = true;
+  byId('clue').hidden = false;
+  byId('builder').hidden = !task.parts;
+  byId('choices').hidden = !!task.parts;
+  byId('choices').replaceChildren(...(task.opts || []).map(command => gameButton(command, () => tryCommand(command))));
+  byId('pieces').replaceChildren(...(task.parts || []).map(piece => gameButton(piece, () => {
+    assembled.push(piece);
+    showAssembly();
+  })));
+  showAssembly();
+  if (moveFocus) byId('mission').focus();
+}
+byId('execute').onclick = () => tryCommand(assembled.join(' '));
+byId('undo').onclick = () => { assembled.pop(); showAssembly(); };
+byId('clue').onclick = () => { attempted = true; gameFeedback.textContent = missions[missionIndex].hint; };
+byId('advance').onclick = () => {
+  missionIndex++;
+  if (missionIndex === missions.length) {
+    byId('mission').textContent = 'Note recovered.';
+    byId('mission').focus();
+    byId('signal').textContent = 'Session complete';
+    output.textContent = '~/notes/.draft   4.0K\n\nSolved on your first try without a hint: ' + firstTry + ' / ' + missions.length;
+    gameFeedback.textContent = 'Use the quick reference below to review, or play again.';
+    byId('advance').textContent = 'Play again';
+    return;
+  }
+  if (missionIndex > missions.length) { missionIndex = 0; firstTry = 0; }
+  renderMission(true);
+};
+byId('game').hidden = false;
+renderMission(false);
 </script></body></html>
